@@ -1,0 +1,29 @@
+"""
+A portfolio represents a collection of assets under a broker account.
+"""
+type Portfolio {
+	id: ID!
+	name: String!
+}
+
+"""
+Input for renaming an existing portfolio.
+"""
+input RenamePortfolioInput {
+	portfolioId: ID!
+	name: String!
+}
+
+"""
+Payload returned after successful rename.
+"""
+type RenamePortfolioPayload {
+	portfolio: Portfolio!
+}
+
+type Mutation {
+	"""
+	Rename an existing portfolio identified by ID.
+	"""
+	renamePortfolio(input: RenamePortfolioInput!): RenamePortfolioPayload!
+}
